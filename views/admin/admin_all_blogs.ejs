@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%-include('./layouts/header')%>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <%-include('./layouts/sidebar')%>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <%-include('./layouts/topbar')%>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <h1 class="h3 mb-4 text-gray-800">All Blogs</h1>
+
+                    <!-- ================= PENDING BLOGS ================= -->
+                    <h3 class="text-warning mb-3">Pending Blogs</h3>
+                    <table class="table table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Subtitle</th>
+                                <th>Content</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% pendingBlogs.forEach(blog => { %>
+                                <tr>
+                                    <td>
+                                        <% if (blog.image) { %>
+                                            <img src="<%= blog.image %>" alt="Blog Image"
+                                                style="width:80px; height:60px; object-fit:cover;">
+                                        <% } else { %>
+                                            <span>No image</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= blog.title %></td>
+                                    <td><%= blog.userName %></td>
+                                    <td><%= blog.subtitle %></td>
+                                    <td><%= blog.content %></td>
+                                    <td><span class="badge bg-warning text-dark"><%= blog.status %></span></td>
+                                    <td><%= blog.createdAt.toLocaleString() %></td>
+                                    <td>
+                                        <div style="display: flex; gap: 10px;">
+                                        <form action="/admin/approve/<%= blog._id %>" method="POST" style="display:inline; ">
+                                            <button class="btn btn-success btn-sm">Approve</button>
+                                        </form>
+                                        <form action="/admin/reject/<%= blog._id %>" method="POST" style="display:inline;">
+                                            <button class="btn btn-danger btn-sm">Reject</button>
+                                        </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+
+                    <!-- ================= APPROVED BLOGS ================= -->
+                    <h3 class="text-success mt-5 mb-3">Approved Blogs</h3>
+                    <table class="table table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Subtitle</th>
+                                <th>Content</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% approvedBlogs.forEach(blog => { %>
+                                <tr>
+                                    <td>
+                                        <% if (blog.image) { %>
+                                            <img src="<%= blog.image %>" alt="Blog Image"
+                                                style="width:80px; height:60px; object-fit:cover;">
+                                        <% } else { %>
+                                            <span>No image</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= blog.title %></td>
+                                    <td><%= blog.userName %></td>
+                                    <td><%= blog.subtitle %></td>
+                                    <td><%= blog.content %></td>
+                                    <td><span class="badge bg-success"><%= blog.status %></span></td>
+                                    <td><%= blog.createdAt.toLocaleString() %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+
+                    <!-- ================= REJECTED BLOGS ================= -->
+                    <h3 class="text-danger mt-5 mb-3">Rejected Blogs</h3>
+                    <table class="table table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Subtitle</th>
+                                <th>Content</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% rejectedBlogs.forEach(blog => { %>
+                                <tr>
+                                    <td>
+                                        <% if (blog.image) { %>
+                                            <img src="<%= blog.image %>" alt="Blog Image"
+                                                style="width:80px; height:60px; object-fit:cover;">
+                                        <% } else { %>
+                                            <span>No image</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= blog.title %></td>
+                                    <td><%= blog.userName %></td>
+                                    <td><%= blog.subtitle %></td>
+                                    <td><%= blog.content %></td>
+                                    <td><span class="badge bg-danger"><%= blog.status %></span></td>
+                                    <td><%= blog.createdAt.toLocaleString() %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+
+                </div>
+                <!-- End of Page Content -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+            <%-include('./layouts/footer')%>
+        </div>
+    </div>
+
+</body>
+</html>

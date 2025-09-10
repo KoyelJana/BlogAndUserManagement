@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<%-include('./layouts/header')%>
+<body>
+
+  <!-- Sidebar -->
+  <%-include('./layouts/sidebar')%>
+
+  <!-- Content Area -->
+  <div class="content">
+
+    <!-- Top Navbar -->
+    <%-include('./layouts/topbar')%>
+
+    <!-- Dashboard Widgets -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Manage Users</h5>
+            <p class="card-text">View and manage all registered users.</p>
+            <a href="/manage-user" class="btn btn-primary btn-sm">Go</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Blogs</h5>
+            <p class="card-text">Create and manage your blog posts.</p>
+            <a href="/blogs" class="btn btn-primary btn-sm">Go</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <%-include('./layouts/footer')%>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
